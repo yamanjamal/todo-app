@@ -1,27 +1,27 @@
 import { QueryFunctionContext } from '@tanstack/react-query';
 import axios from 'axios';
 import { PagesOf } from '~/interfaces/common';
-import { Product } from './product.types';
+import { Todo } from './todo.types';
 
-const PATH = '/products';
+const PATH = '/todos';
 
 /**
  * Description
  * - this service contains all of `project` end-points
  * @deprecated this service is deprecated, please use the query service instead you'll find it in the same folder 
  */
-export const _ProductService = {
+export const _TodoService = {
   index: (params?: any) => ({
-    queryFn: <T = never>({ signal }: QueryFunctionContext<T[], any>) => axios.get<PagesOf<Product>>(`${PATH}`, { signal, params }),
-    queryKey: ['projects', params]
+    queryFn: <T = never>({ signal }: QueryFunctionContext<T[], any>) => axios.get<PagesOf<Todo>>(`${PATH}`, { signal, params }),
+    queryKey: ['todos', params]
   }),
   show: (id: string) => ({
-    queryFn: <T = never>({ signal }: QueryFunctionContext<T[], any>) => axios.get<Product>(`${PATH}/show/${id}`, { signal }),
-    queryKey: ['project', id]
+    queryFn: <T = never>({ signal }: QueryFunctionContext<T[], any>) => axios.get<Todo>(`${PATH}/show/${id}`, { signal }),
+    queryKey: ['todo', id]
   }),
-  my_products: (params?: any) => ({
-    queryFn: <T = never>({ signal }: QueryFunctionContext<T[], any>) => axios.get<PagesOf<Product>>(`${PATH}/my_products`, { signal, params }),
-    queryKey: ['my_products', params]
+  my_todos: (params?: any) => ({
+    queryFn: <T = never>({ signal }: QueryFunctionContext<T[], any>) => axios.get<PagesOf<Todo>>(`${PATH}/my_products`, { signal, params }),
+    queryKey: ['my_todos', params]
   }),
   store: (data: any) => {
     return axios.post<never>(`${PATH}`, data)

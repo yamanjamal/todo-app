@@ -2,18 +2,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import axios, { AxiosResponse } from "axios";
 import { MutationServiceOptions, QueryServiceOptions } from "~/interfaces/common";
+import { Todo } from "./todo.types";
 
-// import { PagesOf } from 'interfaces/common';
-import { Product } from './product.types';
+const prefix = "/api/todos";
 
-const prefix = "/api/ads";
-
-export const _ProductService = {
+export const _TodoService = {
     index: () => {
         const queryClient = useQueryClient();
         const queryKey = prefix + 'es';
         return {
-            useQuery: (payload?: any, options?: QueryServiceOptions<AxiosResponse<{ data: Product[] }>>) => useQuery(
+            useQuery: (payload?: any, options?: QueryServiceOptions<AxiosResponse<{ data: Todo[] }>>) => useQuery(
                 [queryKey, payload],
                 ({ signal }) => axios.get(`${prefix}`, { signal, params: payload }),
                 options
@@ -26,7 +24,7 @@ export const _ProductService = {
         const queryClient = useQueryClient();
         const queryKey = prefix;
         return {
-            useQuery: (id: string, options?: QueryServiceOptions<AxiosResponse<{ response: Product }>>) => useQuery(
+            useQuery: (id: string, options?: QueryServiceOptions<AxiosResponse<{ response: Todo }>>) => useQuery(
                 [queryKey, id],
                 ({ signal }) => axios.get(`${prefix}/${id}`, { signal }),
                 options
